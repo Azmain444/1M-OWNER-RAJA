@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>1M OWNER RAJA</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#000;
+color:white;
+flex-direction:column;
+padding: 20px 0;
+}
+
+/* RGB BOX */
+
+.box{
+padding:40px;
+border-radius:20px;
+text-align:center;
+position:relative;
+background:#111;
+width:320px;
+}
+
+.box::before{
+content:"";
+position:absolute;
+top:-3px;
+left:-3px;
+right:-3px;
+bottom:-3px;
+border-radius:20px;
+background:linear-gradient(45deg,red,orange,yellow,green,cyan,blue,purple,red);
+background-size:400%;
+z-index:-1;
+animation:rgb 8s linear infinite;
+}
+
+@keyframes rgb{
+0%{background-position:0 0;}
+50%{background-position:300% 0;}
+100%{background-position:0 0;}
+}
+
+/* RGB TEXT ANIMATION */
+.rgb-text{
+background:linear-gradient(90deg, #ff0000, #ff7700, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);
+background-size:300% 100%;
+-webkit-background-clip:text;
+background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:rgbText 4s linear infinite;
+}
+
+@keyframes rgbText{
+0%{background-position:0% 50%;}
+100%{background-position:300% 50%;}
+}
+
+/* PROFILE SECTION */
+.profile-container{
+margin-bottom:20px;
+text-align:center;
+}
+
+.profile-img-wrapper{
+width:120px;
+height:120px;
+margin:0 auto;
+border-radius:50%;
+position:relative;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.profile-img-wrapper::before{
+content:"";
+position:absolute;
+top:-4px;
+left:-4px;
+right:-4px;
+bottom:-4px;
+border-radius:50%;
+background:linear-gradient(45deg,red,orange,yellow,green,cyan,blue,purple,red);
+background-size:400%;
+animation:rgb 6s linear infinite;
+z-index:-1;
+}
+
+.profile-img-wrapper::after{
+content:"";
+position:absolute;
+top:0;
+left:0;
+right:0;
+bottom:0;
+border-radius:50%;
+background:#111;
+}
+
+.profile-img{
+width:112px;
+height:112px;
+border-radius:50%;
+object-fit:cover;
+position:relative;
+z-index:1;
+border:3px solid #111;
+}
+
+h1{
+margin-bottom:15px;
+font-size:24px;
+}
+
+#time{
+margin-bottom:10px;
+}
+
+#timer{
+font-size:22px;
+margin:10px 0;
+}
+
+#result{
+font-size:28px;
+margin-top:10px;
+font-weight:bold;
+}
+
+.loading{
+font-size:20px;
+}
+
+input{
+width:100%;
+padding:10px;
+border:none;
+outline:none;
+border-radius:10px;
+margin-bottom:15px;
+text-align:center;
+font-size:16px;
+background:#222;
+color:white;
+}
+
+input::placeholder{
+color:#888;
+}
+
+button{
+width:100%;
+padding:10px;
+border:none;
+border-radius:10px;
+background:linear-gradient(45deg,red,orange,yellow,green,cyan,blue,purple);
+background-size:400%;
+animation:rgb 4s linear infinite;
+font-weight:bold;
+cursor:pointer;
+color:#000;
+font-size:16px;
+transition:transform 0.2s;
+}
+
+button:hover{
+transform:scale(1.02);
+}
+
+.footer{
+margin-top:10px;
+font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PROFILE SECTION -->
+<div class="profile-container">
+<div class="profile-img-wrapper">
+<img src="https://img.sanishtech.com/u/3179e09c373db0ec4e75bf936e9b7c9a.png" alt="ALIEN3XBRO" class="profile-img">
+</div>
+</div>
+
+<!-- LOGIN PAGE -->
+
+<div class="box" id="loginBox">
+
+<h1 class="rgb-text">1M OWNER RAJA</h1>
+
+<div id="time" class="rgb-text">Loading...</div>
+
+<input type="password" id="pass" placeholder="Enter Password">
+
+<button onclick="login()">LOGIN</button>
+
+<div class="footer rgb-text">@agent_owner_raja</div>
+
+</div>
+
+
+<!-- PREDICTION PAGE -->
+
+<div class="box" id="gameBox" style="display:none;">
+
+<h1 class="rgb-text">1M OWNER RAJA </h1>
+
+<div id="time2" class="rgb-text"></div>
+
+<div id="timer" class="rgb-text">30</div>
+
+<div id="result" class="rgb-text">WAIT...</div>
+
+<div class="footer rgb-text">@agent_owner_raja</div>
+
+</div>
+
+
+<script>
+
+/* Bangladesh Time */
+function updateTime(){
+let now=new Date();
+let time=now.toLocaleTimeString("en-US",{
+timeZone:"Asia/Dhaka"
+});
+
+document.getElementById("time").innerHTML="BD Time: "+time;
+
+let t2=document.getElementById("time2");
+if(t2){
+t2.innerHTML="BD Time: "+time;
+}
+}
+
+setInterval(updateTime,1000);
+
+
+/* LOGIN */
+
+function login(){
+
+let password=document.getElementById("pass").value;
+
+if(password=="traderraja210"){
+
+document.getElementById("loginBox").style.display="none";
+document.getElementById("gameBox").style.display="block";
+
+startGame();
+
+}else{
+alert("Wrong Password");
+}
+
+}
+
+
+/* DK WIN TIME SYNC SYSTEM (30 Seconds Cycle) */
+
+let lastResult = "";
+let lastPeriod = "";
+
+function startGame(){
+
+setInterval(function(){
+
+// বাংলাদেশ সময় নেওয়া হচ্ছে
+let now = new Date();
+let dhakaTime = new Date(now.toLocaleString("en-US", {timeZone: "Asia/Dhaka"}));
+let seconds = dhakaTime.getSeconds();
+
+// ৩০ সেকেন্ডের টাইমার ক্যালকুলেশন
+let timerVal;
+if(seconds < 30){
+    timerVal = 30 - seconds;
+} else {
+    timerVal = 60 - seconds;
+}
+
+document.getElementById("timer").innerHTML = timerVal;
+
+// পিরিয়ড আইডি তৈরি
+let currentPeriod = dhakaTime.getMinutes() + "-" + (seconds < 30 ? "1" : "2");
+
+// লজিক: ঠিক ৩০ সেকেন্ড এবং ৬০ সেকেন্ড (০ সেকেন্ড) এর সময় WAIT দেখাবে
+if(seconds == 30 || seconds == 0){
+    document.getElementById("result").innerHTML = "WAIT...";
+} else {
+    // বাকি সময়টিতে রেজাল্ট দেখাবে
+    if(lastPeriod != currentPeriod){
+        // নতুন পিরিয়ডে নতুন রেজাল্ট জেনারেট হবে
+        if(Math.random() < 0.5){
+            lastResult = "BIG";
+        } else {
+            lastResult = "SMALL";
+        }
+        lastPeriod = currentPeriod;
+    }
+    document.getElementById("result").innerHTML = lastResult;
+}
+
+}, 1000);
+
+}
+
+</script>
+
+</body>
+</html>
